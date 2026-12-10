@@ -4,7 +4,6 @@
 # Запуск на Mac:  python3 -m streamlit run web.py
 # Данные общие для всех пользователей сайта: хранятся в файле data.json
 
-import base64
 import json
 import os
 from datetime import date, datetime
@@ -12,8 +11,7 @@ from datetime import date, datetime
 import pandas as pd
 import streamlit as st
 
-LOGO_FILE = next((f for f in ("logo.png", "logo.jpg", "logo.jpeg") if os.path.exists(f)), None)
-st.set_page_config(page_title="Айкөл Бизнес — Реестр СП", page_icon=LOGO_FILE or "🤝", layout="wide",
+st.set_page_config(page_title="Айкөл Бизнес — Реестр СП", page_icon="🤝", layout="wide",
                    initial_sidebar_state="collapsed")
 
 # ---------- Оформление ----------
@@ -347,14 +345,7 @@ D = load()
 
 # ---------- Шапка и меню ----------
 done = sum(r["status"] == "Выполнено" for r in D["roadmap"])
-if LOGO_FILE:
-    with open(LOGO_FILE, "rb") as fh:
-        _b64 = base64.b64encode(fh.read()).decode()
-    _mime = "png" if LOGO_FILE.endswith("png") else "jpeg"
-    BRAND_MARK = f'<img src="data:image/{_mime};base64,{_b64}" style="height:56px;width:auto;border-radius:12px">'
-else:
-    BRAND_MARK = LOGO
-st.markdown(f'''<div class="topbar"><div class="brand">{BRAND_MARK}<div><div class="brand-name">АЙКӨЛ БИЗНЕС</div>
+st.markdown(f'''<div class="topbar"><div class="brand">{LOGO}<div><div class="brand-name">АЙКӨЛ БИЗНЕС</div>
 <div class="brand-sub">Реестр социальных предпринимателей Кыргызской Республики</div></div></div>
 <div class="top-meta"><span>МЭК КР</span><span>ГУ «Кызмат»</span><span>Обмен через «Түндүк»</span></div></div>''',
             unsafe_allow_html=True)
@@ -375,7 +366,7 @@ def page_home():
     <div class="tiles"><div class="tile t1"><b>{len(E)}</b><span>Предприятий в реестре</span></div>
     <div class="tile t2"><b>{sum(e["n"] for e in E)}</b><span>Работников</span></div>
     <div class="tile t3"><b>{sum(e["v"] for e in E)}</b><span>Из уязвимых групп</span></div></div></div>
-    <div class="hcard hside"><div>{BRAND_MARK.replace("height:56px", "height:90px;margin-bottom:18px")}<div class="lbl">Подключённые госорганы</div>
+    <div class="hcard hside"><div><div class="lbl">Подключённые госорганы</div>
     {"".join(f'<div class="agency"><i></i>{a}</div>' for a in agencies)}</div>
     <div style="font-size:14px;color:#6f7891;margin-top:14px">Заявлений на рассмотрении: <b style="color:#1c2f66">{wait}</b></div></div>
     </div>''', unsafe_allow_html=True)
